@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Questions & Codes</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+    pre { background: #f0f0f0; padding: 10px; border-radius: 5px; overflow-x: auto; }
+    h2 { color: #2a5d9f; }
+  </style>
+</head>
+<body>
+  <h1>My Questions & Codes</h1>
+
+  <h2>Question 1</h2>
+  <p>Explain the concept of variables in Java.</p>
+  <pre>
+1. Create a git repository and clone it for changes and publish the changes using git bash.
+    # one-time
+git config --global user.name "Rishi Tha"
+git config --global user.email "rishi@example.com"
+
+# start
+mkdir web-lab && cd web-lab
+git init
+echo "# Web Lab" > README.md
+echo "node_modules/" > .gitignore
+git add .
+git commit -m "Initial commit: scaffold"
+git remote add origin git@github.com:rishitha/web-lab.git
+git branch -M main
+git push -u origin main
+
+# later: clone on another machine
+git clone git@github.com:rishitha/web-lab.git
+cd web-lab
+git checkout -b feature/footer
+# make edits...
+git add .
+git commit -m "Add footer component"
+git push -u origin feature/footer
+TASK 2: Create a Real-Time Database in Firebase for a Student Management System
+    ⚙️ Part A — Step-by-Step Procedure
+Step 1: Create a Firebase Project
+
+Go to https://console.firebase.google.com
+
+Click “Add project” → enter project name, e.g., StudentManagementSystem.
+
+Click Continue, disable Google Analytics (optional), and click Create project.
+
+Wait for setup → then click Continue to console.
+
+Step 2: Add a Web App to Firebase
+
+In your Firebase project dashboard, click “</>” (Web icon) to register your app.
+
+Give it a nickname (e.g., student-app) and click Register App.
+
+Copy the Firebase SDK configuration (looks like below):
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB-xyz...",
+  authDomain: "studentmanagementsystem.firebaseapp.com",
+  databaseURL: "https://studentmanagementsystem.firebaseio.com",
+  projectId: "studentmanagementsystem",
+  storageBucket: "studentmanagementsystem.appspot.com",
+  messagingSenderId: "1234567890",
+  appId: "1:1234567890:web:abcdefg"
+};
+
+
+You’ll paste this config into your web app’s JavaScript later.
+
+Step 3: Enable Realtime Database
+
+In the Firebase console sidebar → Build → Realtime Database.
+
+Click Create Database.
+
+Choose a location (e.g., “Asia-South1 (Mumbai)”) → click Next.
+
+Choose Start in test mode (allows reads/writes for development) → Enable.
+
+✅ Now your Realtime Database is live!
+
+Step 4: Structure the Student Data
+
+In the Database, create a sample data structure:
+
+student-management-system
+  |
+  ├── students
+  │     ├── 001
+  │     │     ├── name: "Ravi Kumar"
+  │     │     ├── rollNo: "A001"
+  │     │     ├── department: "CSE"
+  │     │     └── marks: 89
+  │     └── 002
+  │           ├── name: "Varsha Reddy"
+  │           ├── rollNo: "A002"
+  │           ├── department: "AID"
+  │           └── marks: 95
+
+
+You can create these entries manually by clicking “+ Add” or programmatically.
+
+Step 5: Connect Firebase to Your Web Project
+Folder structure
+student-management/
+│
+├── index.html
+├── script.js
+└── style.css
+
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Management System</title>
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <h2>Firebase Student Management System</h2>
+
+  <form id="studentForm">
+    <input type="text" id="name" placeholder="Enter Name" required><br><br>
+    <input type="text" id="rollNo" placeholder="Enter Roll No" required><br><br>
+    <input type="text" id="department" placeholder="Enter Department" required><br><br>
+    <input type="number" id="marks" placeholder="Enter Marks" required><br><br>
+    <button type="submit">Add Student</button>
+  </form>
+
+  <h3>Student Records</h3>
+  <ul id="studentList"></ul>
+</body>
+</html>
+
+script.js
+// Import Firebase modules
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+// Firebase configuration (replace with your config)
+const firebaseConfig = {
+  apiKey: "AIzaSyB-xyz...",
+  authDomain: "studentmanagementsystem.firebaseapp.com",
+  databaseURL: "https://studentmanagementsystem.firebaseio.com",
+  projectId: "studentmanagementsystem",
+  storageBucket: "studentmanagementsystem.appspot.com",
+  messagingSenderId: "1234567890",
+  appId: "1:1234567890:web:abcdefg"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// Add student
+document.getElementById("studentForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const rollNo = document.getElementById("rollNo").value;
+  const department = document.getElementById("department").value;
+  const marks = document.getElementById("marks").value;
+
+  set(ref(db, "students/" + rollNo), {
+    name,
+    rollNo,
+    department,
+    marks
+  });
+
+  alert("Student added successfully!");
+  document.getElementById("studentForm").reset();
+});
+
+// Fetch and display students
+const studentRef = ref(db, "students/");
+onValue(studentRef, (snapshot) => {
+  const list = document.getElementById("studentList");
+  list.innerHTML = "";
+  const data = snapshot.val();
+
+  for (let id in data) {
+    const item = document.createElement("li");
+    item.textContent = `${data[id].name} (${data[id].rollNo}) - ${data[id].department}, Marks: ${data[id].marks}`;
+    list.appendChild(item);
+  }
+});
+
+Step 6: Run and Test
+
+Open index.html in your browser (VS Code → right click → “Open with Live Server”).
+
+Fill in the student details → click “Add Student”.
+
+Check Firebase console → Realtime Database tab — the data updates instantly!
+
+Add multiple entries and observe automatic updates (real-time sync).
+    3. Explore the various node modules: os, http, etc.
+in node.js
+    ⚙️ Step-by-Step Procedure
+🔹 Step 1: Set up Node.js environment
+
+Install Node.js from https://nodejs.org
+
+Check installation:
+
+node -v
+npm -v
+
+
+Create a folder for your lab work:
+
+mkdir node_lab
+cd node_lab
+
+🔹 Step 2: Explore the os module
+
+The os module provides information about the operating system.
+
+Program: os_module.js
+const os = require('os');
+
+console.log("Operating System Information");
+console.log("--------------------------------");
+console.log("OS Platform:", os.platform());
+console.log("OS Type:", os.type());
+console.log("OS Release:", os.release());
+console.log("CPU Architecture:", os.arch());
+console.log("Total Memory:", os.totalmem(), "bytes");
+console.log("Free Memory:", os.freemem(), "bytes");
+console.log("Home Directory:", os.homedir());
+console.log("Host Name:", os.hostname());
+console.log("System Uptime:", os.uptime(), "seconds");
+
+Output Example
+Operating System Information
+--------------------------------
+OS Platform: win32
+OS Type: Windows_NT
+OS Release: 10.0.19045
+CPU Architecture: x64
+Total Memory: 8371922944 bytes
+Free Memory: 3245673472 bytes
+Home Directory: C:\Users\Student
+Host Name: Laptop-1234
+System Uptime: 86400 seconds
+
+🔹 Step 3: Explore the http module
+
+The http module is used to create web servers in Node.js.
+
+Program: http_module.js
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/html' });
+  res.write("<h2>Hello! Welcome to Node.js HTTP Server</h2>");
+  res.write("<p>This is a simple example using the HTTP module.</p>");
+  res.end();
+});
+
+server.listen(3000, () => {
+  console.log("Server running at http://localhost:3000/");
+});
+
+Steps to Run
+
+Run in terminal:
+
+node http_module.js
+
+
+Open browser → http://localhost:3000
+
+Expected Output in Browser
+Hello! Welcome to Node.js HTTP Server
+This is a simple example using the HTTP module.
+
+Output in Terminal
+Server running at http://localhost:3000/
+
+🔹 Step 4: Explore the fs (File System) module
+
+Used to read/write files in Node.js.
+
+Program: fs_module.js
+const fs = require('fs');
+
+// Write to a file
+fs.writeFileSync('student.txt', 'Name: Rishi\nCourse: Advanced Web Programming');
+
+// Read from the file
+const data = fs.readFileSync('student.txt', 'utf8');
+console.log("File Content:\n" + data);
+
+// Append data
+fs.appendFileSync('student.txt', '\nMarks: 95');
+
+// Read again
+const updatedData = fs.readFileSync('student.txt', 'utf8');
+console.log("\nUpdated File Content:\n" + updatedData);
+
+Output
+File Content:
+Name: Rishi
+Course: Advanced Web Programming
+
+Updated File Content:
+Name: Rishi
+Course: Advanced Web Programming
+Marks: 95
+
+🔹 Step 5: Explore the path module
+
+Used to work with file and directory paths.
+
+Program: path_module.js
+const path = require('path');
+
+console.log("Directory Name:", __dirname);
+console.log("File Name:", __filename);
+console.log("Base Name:", path.basename(__filename));
+console.log("Extension:", path.extname(__filename));
+console.log("Parsed Path Object:", path.parse(__filename));
+console.log("Joined Path:", path.join(__dirname, 'files', 'data.txt'));
+
+Output Example
+Directory Name: C:\Users\Student\node_lab
+File Name: C:\Users\Student\node_lab\path_module.js
+Base Name: path_module.js
+Extension: .js
+Parsed Path Object: { root: 'C:\\', dir: 'C:\\Users\\Student\\node_lab', base: 'path_module.js', ext: '.js', name: 'path_module' }
+Joined Path: C:\Users\Student\node_lab\files\data.txt
+
+🔹 Step 6: Explore the url module
+
+Used to parse and format URLs.
+
+Program: url_module.js
+const url = require('url');
+
+const address = 'http://localhost:3000/home.html?name=Varsha&dept=AID';
+
+const parsed = new URL(address);
+
+console.log("Host:", parsed.host);
+console.log("Pathname:", parsed.pathname);
+console.log("Search Params:", parsed.searchParams);
+console.log("Query Parameter (name):", parsed.searchParams.get('name'));
+console.log("Query Parameter (dept):", parsed.searchParams.get('dept'));
+  </pre>
+
+  <!-- Add more questions & code here -->
+</body>
+</html>
